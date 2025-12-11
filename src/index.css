@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --radius: 18px;
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='warm-dark'] {
+  --bg: 24 15% 7%;
+  --surface: 24 14% 10%;
+  --card: 26 14% 13%;
+  --fg: 35 30% 92%;
+  --muted: 28 12% 55%;
+  --border: 28 15% 22%;
+  --accent: 32 92% 62%;
+
+  --grad-0: 28 25% 12%;
+  --grad-1: 18 25% 6%;
+  --grad-2: 34 40% 10%;
+}
+
+:root[data-theme='warm-light'] {
+  --bg: 30 40% 97%;
+  --surface: 30 30% 96%;
+  --card: 30 40% 100%;
+  --fg: 24 20% 14%;
+  --muted: 24 12% 38%;
+  --border: 26 18% 86%;
+  --accent: 26 95% 46%;
+
+  --grad-0: 28 95% 96%;
+  --grad-1: 30 60% 98%;
+  --grad-2: 36 80% 95%;
+  --shadow-soft: 0 18px 45px rgba(24, 20, 16, 0.12);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  :root[data-theme='warm-light'] {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    background:
+      radial-gradient(1000px 600px at 20% -10%, hsl(var(--grad-2) / 0.7), transparent 60%),
+      radial-gradient(800px 500px at 80% 0%, hsl(var(--grad-0) / 0.7), transparent 55%),
+      radial-gradient(900px 600px at 40% 110%, hsl(var(--grad-1) / 0.9), transparent 60%),
+      hsl(var(--bg));
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.35);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card bg-card/80 shadow-soft border border-border/60 backdrop-blur;
+  }
+
+  .pwa-header {
+    @apply sticky top-0 z-50 w-full border-b border-border/50 bg-surface/60 backdrop-blur;
+  }
+
+  .nav-link {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-muted transition hover:bg-card/50 hover:text-fg;
+  }
+
+  .nav-link--active {
+    @apply bg-card/70 text-fg shadow-soft;
+  }
+
+  .icon-pill {
+    @apply inline-flex items-center justify-center rounded-full bg-card/70 p-2 text-accent shadow-soft;
+  }
+}
